@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{% block title %}Catálogo de cursos · CourseFlow{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/courses.css') }}" />
+{% endblock %}
+{% block content %}
+
+<!-- HERO SECTION -->
+<section class="courses-hero">
+    <div class="container">
+        <div class="hero-content">
+            <span class="eyebrow">Catálogo completo</span>
+            <h1 class="hero-title">Descubre cursos para potenciar tu carrera</h1>
+            <p class="hero-subtitle">Aprende nuevas habilidades con contenido premium diseñado por expertos. Desde inglés conversacional hasta estrategias de negocio.</p>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <span class="stat-number">{{ courses|length }}</span>
+                    <span class="stat-label">Cursos disponibles</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">4.8</span>
+                    <span class="stat-label">Rating promedio</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">10k+</span>
+                    <span class="stat-label">Estudiantes</span>
+                </div>
+            </div>
+        </div>
+        <div class="hero-illustration">
+            <div class="illustration-circle">
+                <span class="illustration-icon">🎓</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FILTERS -->
+<section class="filters-section">
+    <div class="container">
+        <div class="filters-wrapper">
+            <h2 class="filters-title">Filtrar por nivel</h2>
+            <div class="filters-pills">
+                <button class="filter-pill active" data-filter="all">Todos</button>
+                <button class="filter-pill" data-filter="beginner">Principiante</button>
+                <button class="filter-pill" data-filter="intermediate">Intermedio</button>
+                <button class="filter-pill" data-filter="advanced">Avanzado</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- COURSES GRID -->
+<section class="courses-section">
+    <div class="container">
+        {% if courses %}
+            <div class="courses-grid">
+                {% for course in courses %}
+                <div class="course-card" data-level="{{ course.level.lower() }}">
+                    <div class="course-image-wrapper">
+                        <img
+                            src="{% if loop.index == 1 %}https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80{% elif loop.index == 2 %}https://images.unsplash.com/photo-1551836022-d5d88e9218df?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80{% elif loop.index == 3 %}https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80{% elif loop.index == 4 %}https://images.unsplash.com/photo-1559136555-9303baea8ebd?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80{% else %}{{ course.banner }}{% endif %}"
+                            alt="{{ course.title }}"
+                            class="course-image"
+                            loading="lazy"
+                            onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1523240795612-9a054b0db644?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80';"
+                        />
+                        <div class="course-badge">
+                            <span class="badge-level">{{ course.level }}</span>
+                        </div>
+                        <div class="course-overlay">
+                            <a href="{{ url_for('course_detail', course_id=course.id) }}" class="btn-preview">
+                                <span class="preview-icon">👁️</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="course-body">
+                        <h3 class="course-title">{{ course.title }}</h3>
+                        <p class="course-description">{{ course.description }}</p>
+
+                        <div class="course-meta">
+                            <div class="meta-item">
+                                <span class="meta-icon">⏱️</span>
+                                <span>{{ course.duration }}</span>
+                            </div>
+                            <div class="meta-item">
+                                <span class="meta-icon">⭐</span>
+                                <span>{{ course.rating }}</span>
+                            </div>
+                        </div>
+
+                        <div class="course-footer">
+                            <div class="course-price">
+                                <span class="price-amount">{{ course.price }}</span>
+                            </div>
+                            <a href="{{ url_for('course_detail', course_id=course.id) }}" class="btn-course">
+                                Ver curso
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="empty-catalog">
+                <div class="empty-icon">📚</div>
+                <h3>No hay cursos disponibles</h3>
+                <p>Estamos trabajando en nuevos contenidos. ¡Vuelve pronto!</p>
+            </div>
+        {% endif %}
+    </div>
+</section>
+
+{% endblock %}

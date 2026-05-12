@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Admin · EnglishPro{% endblock %}
+{% block content %}
+<section class="section">
+    <div class="section-heading">
+        <span class="eyebrow">Panel administrativo</span>
+        <h1>Administración de cursos</h1>
+        <a href="{{ url_for('admin_course_form') }}" class="button button-primary">Nuevo curso</a>
+    </div>
+    <div class="admin-table">
+        <div class="admin-row header">
+            <span>Título</span>
+            <span>Nivel</span>
+            <span>Precio</span>
+            <span>Acciones</span>
+        </div>
+        {% for course in courses %}
+        <div class="admin-row">
+            <span>{{ course.title }}</span>
+            <span>{{ course.level }}</span>
+            <span>{{ course.price }}</span>
+            <span class="admin-actions">
+                <a href="{{ url_for('admin_course_form', course_id=course.id) }}" class="link-button small">Editar</a>
+                <form method="post" action="{{ url_for('admin_course_delete', course_id=course.id) }}">
+                    <button type="submit" class="button button-secondary small">Eliminar</button>
+                </form>
+            </span>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,170 @@
+{% extends "base.html" %}
+{% block title %}Dashboard Profesor - CourseFlow{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/teacher.css') }}" />
+{% endblock %}
+{% block content %}
+
+<div class="teacher-dashboard">
+    <div class="dashboard-header">
+        <div>
+            <h1 class="dashboard-title">Panel de Profesor</h1>
+            <p class="dashboard-subtitle">Gestiona cursos, ventas y rendimiento de la academia</p>
+        </div>
+        <div class="dashboard-actions">
+            <a href="{{ url_for('dashboard') }}" class="btn btn-outline-primary">Dashboard alumno</a>
+            <a href="{{ url_for('create_course') }}" class="btn btn-primary">
+                <span class="btn-icon">+</span>
+                Crear curso
+            </a>
+        </div>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon">CUR</div>
+            <div class="stat-content">
+                <p class="stat-label">Mis Cursos</p>
+                <h3 class="stat-value">{{ total_courses }}</h3>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">ALU</div>
+            <div class="stat-content">
+                <p class="stat-label">Alumnos Totales</p>
+                <h3 class="stat-value">{{ total_students }}</h3>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">RAT</div>
+            <div class="stat-content">
+                <p class="stat-label">Rating Promedio</p>
+                <h3 class="stat-value">4.8</h3>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">USD</div>
+            <div class="stat-content">
+                <p class="stat-label">Ingresos del mes</p>
+                <h3 class="stat-value">$4,820</h3>
+            </div>
+        </div>
+    </div>
+
+    <section class="dashboard-section analytics-section">
+        <div class="section-header">
+            <div>
+                <h2 class="section-title">Ganancias y actividad</h2>
+                <p class="section-subtitle">Datos ficticios para mostrar la demo comercial del panel</p>
+            </div>
+            <span class="demo-badge">Demo 2026</span>
+        </div>
+
+        <div class="analytics-grid">
+            <div class="analytics-card revenue-card">
+                <div class="analytics-card-header">
+                    <div>
+                        <h3>Ganancias mensuales</h3>
+                        <p>$18,340 acumulados</p>
+                    </div>
+                    <strong>+24%</strong>
+                </div>
+                <div class="bar-chart" aria-label="Grafico de ganancias mensuales">
+                    <div class="bar" style="height: 42%"><span>Ene</span></div>
+                    <div class="bar" style="height: 58%"><span>Feb</span></div>
+                    <div class="bar" style="height: 47%"><span>Mar</span></div>
+                    <div class="bar" style="height: 75%"><span>Abr</span></div>
+                    <div class="bar" style="height: 88%"><span>May</span></div>
+                    <div class="bar active" style="height: 100%"><span>Jun</span></div>
+                </div>
+            </div>
+
+            <div class="analytics-card">
+                <div class="analytics-card-header">
+                    <div>
+                        <h3>Ventas por categoria</h3>
+                        <p>Cursos vendidos este mes</p>
+                    </div>
+                </div>
+                <div class="category-list">
+                    <div class="category-row">
+                        <span>Idiomas</span>
+                        <div class="category-track"><div style="width: 82%"></div></div>
+                        <strong>82</strong>
+                    </div>
+                    <div class="category-row">
+                        <span>Negocios</span>
+                        <div class="category-track"><div style="width: 64%"></div></div>
+                        <strong>64</strong>
+                    </div>
+                    <div class="category-row">
+                        <span>Tecnologia</span>
+                        <div class="category-track"><div style="width: 48%"></div></div>
+                        <strong>48</strong>
+                    </div>
+                    <div class="category-row">
+                        <span>Arte</span>
+                        <div class="category-track"><div style="width: 31%"></div></div>
+                        <strong>31</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="analytics-card compact-analytics">
+                <h3>Resumen rapido</h3>
+                <div class="quick-metric">
+                    <span>Tasa de finalizacion</span>
+                    <strong>71%</strong>
+                </div>
+                <div class="quick-metric">
+                    <span>Nuevos alumnos</span>
+                    <strong>36</strong>
+                </div>
+                <div class="quick-metric">
+                    <span>Ticket promedio</span>
+                    <strong>$74</strong>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="dashboard-section">
+        <div class="section-header">
+            <h2 class="section-title">Mis Cursos</h2>
+            <a href="{{ url_for('my_courses') }}" class="section-link">Ver todos -></a>
+        </div>
+
+        <div class="courses-grid">
+            {% if my_courses %}
+                {% for course in my_courses %}
+                <div class="course-card">
+                    <img src="{{ course.banner }}" alt="{{ course.title }}" class="course-image" loading="lazy">
+                    <div class="course-body">
+                        <h5 class="course-title">{{ course.title }}</h5>
+                        <p class="course-description">{{ course.description[:100] }}...</p>
+                        <div class="course-meta">
+                            <span class="meta-item">Rating {{ course.rating }}</span>
+                            <span class="meta-item">{{ course.level }}</span>
+                        </div>
+                        <div class="course-actions">
+                            <a href="{{ url_for('course_detail', course_id=course.id) }}" class="btn btn-primary btn-sm">Ver detalles</a>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="empty-state">
+                    <div class="empty-icon">+</div>
+                    <h4>Aun no has creado cursos</h4>
+                    <p>Empieza creando tu primer curso para cualquier categoria.</p>
+                    <a href="{{ url_for('create_course') }}" class="btn btn-primary">Crear mi primer curso</a>
+                </div>
+            {% endif %}
+        </div>
+    </section>
+</div>
+
+{% endblock %}

@@ -1,0 +1,206 @@
+{% extends "base.html" %}
+{% block title %}Dashboard · CourseFlow{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}" />
+{% endblock %}
+{% block content %}
+
+<div class="dashboard-container">
+    <!-- SIDEBAR -->
+    <aside class="dashboard-sidebar">
+        <div class="sidebar-header">
+            <h5 class="sidebar-title">Mi Aprendizaje</h5>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="{{ url_for('dashboard') }}" class="nav-item active">
+                <span class="nav-icon">📊</span>
+                <span class="nav-label">Dashboard</span>
+            </a>
+            <a href="{{ url_for('courses') }}" class="nav-item">
+                <span class="nav-icon">📚</span>
+                <span class="nav-label">Cursos</span>
+            </a>
+            <a href="#" class="nav-item">
+                <span class="nav-icon">🏆</span>
+                <span class="nav-label">Certificados</span>
+            </a>
+            <a href="#" class="nav-item">
+                <span class="nav-icon">⭐</span>
+                <span class="nav-label">Favoritos</span>
+            </a>
+            <a href="{{ url_for('teacher_dashboard') }}" class="nav-item teacher-switch">
+                <span class="nav-icon">PR</span>
+                <span class="nav-label">Profesor</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="user-card">
+                <div class="user-avatar">{{ user.name[0].upper() }}</div>
+                <div class="user-info">
+                    <p class="user-name">{{ user.name }}</p>
+                    <small class="user-email">{{ user.email }}</small>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="dashboard-main">
+        <!-- HEADER -->
+        <div class="dashboard-header">
+            <div>
+                <h1 class="dashboard-title">Bienvenido, {{ user.name.split()[0] }}</h1>
+                <p class="dashboard-subtitle">Continúa con tu progreso de aprendizaje</p>
+            </div>
+            <div class="dashboard-actions">
+                <a href="{{ url_for('teacher_dashboard') }}" class="dashboard-teacher-btn">
+                    Profesor
+                </a>
+                <div class="dashboard-date">
+                📅 {{ 'Hoy es' }} {{ current_date }}
+                </div>
+            </div>
+        </div>
+
+        <!-- STATS CARDS -->
+        <div class="stats-grid">
+            <div class="stat-card stat-card-1">
+                <div class="stat-icon">📚</div>
+                <div class="stat-content">
+                    <p class="stat-label">Cursos Inscritos</p>
+                    <h3 class="stat-value">{{ enrolled|length }}</h3>
+                </div>
+                <div class="stat-badge">+2 este mes</div>
+            </div>
+
+            <div class="stat-card stat-card-2">
+                <div class="stat-icon">🎯</div>
+                <div class="stat-content">
+                    <p class="stat-label">En Progreso</p>
+                    <h3 class="stat-value">{{ enrolled|length }}</h3>
+                </div>
+                <div class="stat-badge">Activos</div>
+            </div>
+
+            <div class="stat-card stat-card-3">
+                <div class="stat-icon">⏱️</div>
+                <div class="stat-content">
+                    <p class="stat-label">Horas de Estudio</p>
+                    <h3 class="stat-value">24.5</h3>
+                </div>
+                <div class="stat-badge">Esta semana</div>
+            </div>
+
+            <div class="stat-card stat-card-4">
+                <div class="stat-icon">🏆</div>
+                <div class="stat-content">
+                    <p class="stat-label">Certificados</p>
+                    <h3 class="stat-value">1</h3>
+                </div>
+                <div class="stat-badge">Completados</div>
+            </div>
+        </div>
+
+        <!-- CONTINUAR APRENDIENDO -->
+        <section class="dashboard-section mt-5">
+            <div class="section-header">
+                <h2 class="section-title">Continúa aprendiendo</h2>
+                <a href="{{ url_for('courses') }}" class="section-link">Ver todos →</a>
+            </div>
+
+            <div class="enrolled-grid">
+                {% if enrolled %}
+                    {% for enrollment in enrolled %}
+                    <div class="course-progress-card">
+                        <div class="card-image-wrapper">
+                            <div class="card-image" style="background: linear-gradient(135deg, {% if loop.index == 1 %}#667eea{% elif loop.index == 2 %}#764ba2{% else %}#f093fb{% endif %}, {% if loop.index == 1 %}#764ba2{% elif loop.index == 2 %}#f093fb{% else %}#4facfe{% endif %})"></div>
+                            <div class="card-overlay">
+                                <a href="{{ url_for('player', course_id=enrollment.id, lesson_id=1) }}" class="btn-play">
+                                    <span class="play-icon">▶️</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="card-body">
+                            <h5 class="card-title">{{ enrollment.title }}</h5>
+                            <p class="card-instructor">Por {{ enrollment.instructor }}</p>
+
+                            <div class="progress-section">
+                                <div class="progress-header">
+                                    <small class="progress-label">Progreso</small>
+                                    <small class="progress-percent">{% if enrollment.completed %}100{% else %}45{% endif %}%</small>
+                                </div>
+                                <div class="progress progress-bar-modern">
+                                    <div class="progress-bar" style="width: {% if enrollment.completed %}100{% else %}45{% endif %}%"></div>
+                                </div>
+                            </div>
+
+                            <div class="card-meta">
+                                <span class="meta-item">📚 12 módulos</span>
+                                <span class="meta-item">⏱️ {{ enrollment.duration }}</span>
+                            </div>
+
+                            <a href="{{ url_for('player', course_id=enrollment.id, lesson_id=1) }}" class="btn btn-continue">
+                                Continuar →
+                            </a>
+                        </div>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="empty-state">
+                        <div class="empty-icon">📚</div>
+                        <h4>Sin cursos inscritos</h4>
+                        <p>Explora nuestro catálogo y comienza tu primer curso hoy</p>
+                        <a href="{{ url_for('courses') }}" class="btn btn-primary">
+                            Ver catálogo de cursos
+                        </a>
+                    </div>
+                {% endif %}
+            </div>
+        </section>
+
+        <!-- RECOMENDADOS -->
+        {% if courses %}
+        <section class="dashboard-section mt-5">
+            <div class="section-header">
+                <h2 class="section-title">Recomendados para ti</h2>
+                <a href="{{ url_for('courses') }}" class="section-link">Explorar más →</a>
+            </div>
+
+            <div class="recommended-grid">
+                {% for course in courses %}
+                <div class="recommended-card">
+                    <img
+                        src="{% if course.title == 'Inglés básico' %}https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80{% elif course.title == 'Inglés para negocios' %}https://images.unsplash.com/photo-1551836022-d5d88e9218df?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80{% elif course.title == 'Inglés conversacional' %}https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80{% else %}{{ course.banner }}{% endif %}"
+                        alt="{{ course.title }}"
+                        class="recommended-image"
+                        loading="lazy"
+                        onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1523240795612-9a054b0db644?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80';"
+                    />
+
+                    <div class="recommended-body">
+                        <div class="recommended-meta">
+                            <span class="badge-level">{{ course.level }}</span>
+                            <span class="badge-rating">⭐ {{ course.rating }}</span>
+                        </div>
+                        <h5 class="recommended-title">{{ course.title }}</h5>
+                        <p class="recommended-instructor">{{ course.instructor }}</p>
+
+                        <div class="recommended-footer">
+                            <span class="recommended-price">{{ course.price }}</span>
+                            <a href="{{ url_for('course_detail', course_id=course.id) }}" class="btn-arrow">
+                                Ver curso →
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+        {% endif %}
+    </main>
+</div>
+
+{% endblock %}

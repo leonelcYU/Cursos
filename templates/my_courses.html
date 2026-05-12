@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Mis Cursos · CourseFlow{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/teacher.css') }}" />
+{% endblock %}
+{% block content %}
+
+<div class="my-courses-container">
+    <div class="page-header">
+        <h1>Mis Cursos</h1>
+        <p>Gestiona todos tus cursos publicados</p>
+        <a href="{{ url_for('create_course') }}" class="btn btn-primary">
+            <span class="btn-icon">➕</span>
+            Crear nuevo curso
+        </a>
+    </div>
+
+    <div class="courses-grid">
+        {% if courses %}
+            {% for course in courses %}
+            <div class="course-card">
+                <div class="course-image">
+                    <div class="course-placeholder">📚</div>
+                </div>
+                <div class="course-body">
+                    <h5 class="course-title">{{ course.title }}</h5>
+                    <p class="course-description">{{ course.description[:120] }}...</p>
+                    <div class="course-meta">
+                        <span class="meta-item">⭐ {{ course.rating }}</span>
+                        <span class="meta-item">{{ course.level }}</span>
+                        <span class="meta-item">{{ course.price }}</span>
+                    </div>
+                    <div class="course-actions">
+                        <a href="#" class="btn btn-outline-primary btn-sm">Editar</a>
+                        <a href="#" class="btn btn-primary btn-sm">Ver detalles</a>
+                        <a href="#" class="btn btn-danger btn-sm">Eliminar</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="empty-state">
+                <div class="empty-icon">📝</div>
+                <h4>No tienes cursos publicados</h4>
+                <p>Crea tu primer curso para empezar a compartir conocimiento</p>
+                <a href="{{ url_for('create_course') }}" class="btn btn-primary">Crear mi primer curso</a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+{% endblock %}

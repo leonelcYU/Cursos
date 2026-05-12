@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+{% block title %}Crear cuenta · CourseFlow{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}" />
+{% endblock %}
+{% block content %}
+
+<section class="auth-container">
+    <div class="auth-card">
+        <!-- HEADER -->
+        <div class="auth-header">
+            <div class="auth-logo">
+                <span class="logo-icon">📚</span>
+            </div>
+            <h1 class="auth-title">Crear cuenta</h1>
+            <p class="auth-subtitle">Únete a CourseFlow y comienza tu viaje de aprendizaje</p>
+        </div>
+
+        <!-- FORM -->
+        <form method="post" class="auth-form">
+            <div class="auth-form-layout">
+                <!-- LEFT COLUMN: ROLE SELECTOR -->
+                <div class="form-column form-column-left">
+                    <div class="role-selector">
+                        <label class="form-label">Tipo de cuenta</label>
+                        <div class="role-options">
+                            <div class="role-card" data-role="student">
+                                <input type="radio" id="student" name="role" value="student" checked>
+                                <label for="student" class="role-label">
+                                    <div class="role-content">
+                                        <div class="role-icon">🎓</div>
+                                        <div class="role-text">
+                                            <h4>Alumno</h4>
+                                            <p>Accede a cursos y aprende online</p>
+                                        </div>
+                                    </div>
+                                </label>
+                            </div>
+                            <div class="role-card" data-role="teacher">
+                                <input type="radio" id="teacher" name="role" value="teacher">
+                                <label for="teacher" class="role-label">
+                                    <div class="role-content">
+                                        <div class="role-icon">👨‍🏫</div>
+                                        <div class="role-text">
+                                            <h4>Profesor</h4>
+                                            <p>Crea y administra cursos</p>
+                                        </div>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RIGHT COLUMN: FORM FIELDS -->
+                <div class="form-column form-column-right">
+                    <div class="form-group">
+                        <label for="name" class="form-label">Nombre completo</label>
+                        <div class="input-wrapper">
+                            <span class="input-icon">👤</span>
+                            <input 
+                                type="text" 
+                                id="name" 
+                                name="name" 
+                                class="form-control form-input" 
+                                placeholder="Tu nombre"
+                                required 
+                                autofocus
+                            />
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email" class="form-label">Correo electrónico</label>
+                        <div class="input-wrapper">
+                            <span class="input-icon">✉️</span>
+                            <input 
+                                type="email" 
+                                id="email" 
+                                name="email" 
+                                class="form-control form-input" 
+                                placeholder="tu@email.com"
+                                required
+                            />
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password" class="form-label">Contraseña</label>
+                        <div class="input-wrapper">
+                            <span class="input-icon">🔒</span>
+                            <input 
+                                type="password" 
+                                id="password" 
+                                name="password" 
+                                class="form-control form-input" 
+                                placeholder="••••••••"
+                                required
+                            />
+                        </div>
+                        <small class="form-text text-muted d-block mt-2">
+                            Mínimo 8 caracteres, incluye mayúsculas y números
+                        </small>
+                    </div>
+
+                    <div class="form-check">
+                        <input type="checkbox" class="form-check-input" id="terms" name="terms" required>
+                        <label class="form-check-label" for="terms">
+                            Acepto los <a href="#" class="link-primary">términos de servicio</a> y la <a href="#" class="link-primary">política de privacidad</a>
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn btn-auth btn-primary w-100 mt-4">
+                        Crear cuenta
+                    </button>
+
+                    <div class="auth-footer">
+                        <p>¿Ya tienes cuenta? <a href="{{ url_for('login') }}" class="link-primary">Inicia sesión</a></p>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</section>
+
+{% endblock %}

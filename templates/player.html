@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Reproductor · EnglishPro{% endblock %}
+{% block content %}
+<div class="player-grid">
+    <aside class="player-sidebar">
+        <h2>Contenido del curso</h2>
+        {% for module in modules %}
+        <div class="module-panel">
+            <h3>{{ module.position }}. {{ module.title }}</h3>
+            <ul>
+                {% for lesson in lessons if lesson.module_id == module.id %}
+                <li class="{% if lesson.id == lesson.id %}active-lesson{% endif %}">
+                    <a href="{{ url_for('player', course_id=course_id, lesson_id=lesson.id) }}">{{ lesson.title }}</a>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endfor %}
+    </aside>
+    <section class="player-main">
+        <h1>{{ lesson.title }}</h1>
+        <div class="video-frame">
+            <iframe src="{{ lesson.video_url }}" title="Lección" frameborder="0" allowfullscreen></iframe>
+        </div>
+        <div class="lesson-summary">
+            <h3>Descripción</h3>
+            <p>{{ lesson.content }}</p>
+        </div>
+    </section>
+</div>
+{% endblock %}

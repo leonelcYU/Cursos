@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}{% if course %}Editar curso{% else %}Nuevo curso{% endif %} · EnglishPro{% endblock %}
+{% block content %}
+<section class="form-panel">
+    <div class="auth-card">
+        <h1>{% if course %}Editar curso{% else %}Nuevo curso{% endif %}</h1>
+        <form method="post">
+            <label>Título</label>
+            <input type="text" name="title" required value="{{ course.title if course else '' }}" />
+            <label>Nivel</label>
+            <input type="text" name="level" required value="{{ course.level if course else '' }}" />
+            <label>Duración</label>
+            <input type="text" name="duration" required value="{{ course.duration if course else '' }}" />
+            <label>Rating</label>
+            <input type="number" step="0.1" name="rating" required value="{{ course.rating if course else '4.5' }}" />
+            <label>Precio</label>
+            <input type="text" name="price" required value="{{ course.price if course else '$79' }}" />
+            <label>Instructor</label>
+            <input type="text" name="instructor" required value="{{ course.instructor if course else '' }}" />
+            <label>Descripción</label>
+            <textarea name="description" required>{{ course.description if course else '' }}</textarea>
+            <label>Qué aprenderás</label>
+            <textarea name="what_learn" required>{{ course.what_learn if course else '' }}</textarea>
+            <label>Requisitos</label>
+            <textarea name="requirements" required>{{ course.requirements if course else '' }}</textarea>
+            <label>Banner (URL)</label>
+            <input type="text" name="banner" required value="{{ course.banner if course else '/static/images/banner-basic.jpg' }}" />
+            <label>Video embed URL</label>
+            <input type="text" name="video_url" required value="{{ course.video_url if course else 'https://www.youtube.com/embed/5MgBikgcWnY' }}" />
+            <button type="submit" class="button button-primary full-width">{% if course %}Guardar cambios{% else %}Crear curso{% endif %}</button>
+        </form>
+    </div>
+</section>
+{% endblock %}

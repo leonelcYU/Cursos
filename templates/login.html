@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+{% block title %}Iniciar sesión · CourseFlow{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}" />
+{% endblock %}
+{% block content %}
+
+<div class="auth-container">
+    <div class="auth-wrapper">
+        <div class="auth-card">
+            <!-- Logo -->
+            <div class="auth-logo mb-4">
+                <span class="logo-icon">📚</span>
+            </div>
+
+            <!-- Header -->
+            <div class="auth-header mb-4">
+                <h1 class="auth-title">Bienvenido de vuelta</h1>
+                <p class="auth-subtitle">Inicia sesión para acceder a tus cursos y continuar aprendiendo</p>
+            </div>
+
+            <!-- Demo Credentials Notice -->
+            <div class="demo-notice mb-4">
+                <div class="demo-notice-content">
+                    <span class="demo-icon">💡</span>
+                    <div>
+                        <strong>Credenciales de prueba:</strong>
+                        <p class="mb-0">Email: <code>alumno@englishpro.test</code></p>
+                        <p class="mb-0">Contraseña: <code>demo123</code></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Form -->
+            <form method="post" action="{{ url_for('login') }}" class="auth-form">
+                <div class="form-group mb-4">
+                    <label for="email" class="form-label">Correo electrónico</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">✉️</span>
+                        <input 
+                            type="email" 
+                            id="email" 
+                            name="email" 
+                            class="form-control form-input" 
+                            placeholder="tu@email.com"
+                            required 
+                            autofocus
+                        />
+                    </div>
+                </div>
+
+                <div class="form-group mb-2">
+                    <label for="password" class="form-label">Contraseña</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">🔒</span>
+                        <input 
+                            type="password" 
+                            id="password" 
+                            name="password" 
+                            class="form-control form-input" 
+                            placeholder="••••••••"
+                            required
+                        />
+                    </div>
+                </div>
+
+                <div class="form-check mb-4">
+                    <input type="checkbox" class="form-check-input" id="remember" name="remember">
+                    <label class="form-check-label" for="remember">
+                        Recuérdame en este dispositivo
+                    </label>
+                </div>
+
+                <button type="submit" class="btn btn-auth btn-primary w-100 mb-3">
+                    Iniciar sesión
+                </button>
+            </form>
+
+            <!-- Divider -->
+            <div class="auth-divider mb-4">
+                <span>¿No tienes cuenta?</span>
+            </div>
+
+            <!-- Alternative Action -->
+            <a href="{{ url_for('register') }}" class="btn btn-auth btn-outline-primary w-100">
+                Crear nueva cuenta
+            </a>
+
+            <!-- Footer -->
+            <div class="auth-footer mt-4">
+                <p class="text-center text-muted small">
+                    Al iniciar sesión aceptas nuestros términos de servicio
+                </p>
+            </div>
+        </div>
+
+        <!-- Side Graphic -->
+        <div class="auth-graphic">
+            <div class="graphic-content">
+                <div class="graphic-card card-1">
+                    <div class="graphic-icon">🎯</div>
+                    <p>Cursos personalizados</p>
+                </div>
+                <div class="graphic-card card-2">
+                    <div class="graphic-icon">📊</div>
+                    <p>Progreso detallado</p>
+                </div>
+                <div class="graphic-card card-3">
+                    <div class="graphic-icon">🏆</div>
+                    <p>Certificados</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

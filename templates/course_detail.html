@@ -1,0 +1,238 @@
+{% extends "base.html" %}
+{% block title %}{{ course.title }} · CourseFlow{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/course.css') }}" />
+{% endblock %}
+{% block content %}
+
+<section class="course-hero-section py-5">
+    <div class="container">
+        <div class="course-hero-card p-4 p-lg-5">
+            <div class="row gx-4 align-items-center">
+                <div class="col-lg-7">
+                    <span class="course-badge">Nivel {{ course.level or "Intermedio" }}</span>
+                    <h1 class="course-title mt-3">{{ course.title or "Curso completo de Productividad Digital" }}</h1>
+                    <p class="course-description mt-3">
+                        {{ course.short_description or "Domina las herramientas clave, crea rutinas efectivas y lleva tu aprendizaje al siguiente nivel con una metodología práctica." }}
+                    </p>
+
+                    <div class="course-stats d-flex flex-wrap align-items-center gap-3 mt-4">
+                        <span class="stat-pill">
+                            <strong>{{ course.rating or "4.8" }}</strong> ★
+                        </span>
+                        <span class="stat-pill">
+                            {{ course.students or "1.250" }} alumnos
+                        </span>
+                        <span class="stat-pill">
+                            {{ course.duration or "12h 30m" }}
+                        </span>
+                        <span class="stat-pill">
+                            {{ course.modules|length or 16 }} módulos
+                        </span>
+                    </div>
+
+                    <div class="d-flex flex-wrap align-items-center gap-3 mt-4">
+                        <div class="author-chip">
+                            <span class="author-avatar">{{ course.teacher_initials or "LM" }}</span>
+                            <div>
+                                <small class="text-muted">Impartido por</small>
+                                <div class="fw-semibold">{{ course.teacher or "Laura Méndez" }}</div>
+                            </div>
+                        </div>
+
+                        <span class="cert-pill">
+                            Certificado incluido
+                        </span>
+                    </div>
+                </div>
+
+                <div class="col-lg-5">
+                    <div class="course-hero-card-side p-4 rounded-4 shadow-sm">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <div>
+                                <small class="text-uppercase text-muted">Precio especial</small>
+                                <div class="course-price display-6 fw-bold">{{ course.price or "$29.990 CLP" }}</div>
+                            </div>
+                            <div class="price-badge">Ahorra 30%</div>
+                        </div>
+
+                        <div class="course-detail-list">
+                            <div class="detail-row">
+                                <span class="detail-label">Duración</span>
+                                <strong>{{ course.duration or "12h 30m" }}</strong>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-label">Nivel</span>
+                                <strong>{{ course.level or "Intermedio" }}</strong>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-label">Modalidad</span>
+                                <strong>{{ course.mode or "Online" }}</strong>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-label">Acceso</span>
+                                <strong>{{ course.access or "Ilimitado" }}</strong>
+                            </div>
+                        </div>
+
+                        <a href="#inscribirme" class="btn btn-primary btn-lg w-100 mt-4">
+                            Inscribirme
+                        </a>
+
+                        <div class="course-side-footer mt-4">
+                            <p class="mb-1">Incluye:</p>
+                            <ul class="list-unstyled mb-0">
+                                <li>✔️ Certificado oficial</li>
+                                <li>✔️ Material descargable</li>
+                                <li>✔️ Soporte por preguntas</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="course-content-section py-5">
+    <div class="container">
+        <div class="row gx-4 gy-5">
+            <div class="col-lg-8">
+                <div class="section-card">
+                    <div class="section-header">
+                        <h2>Qué aprenderás</h2>
+                        <p class="text-muted">Resultados concretos para avanzar desde el primer día.</p>
+                    </div>
+                    <div class="row row-cols-1 row-cols-md-2 g-3">
+                        {% for item in course.learning_points or ["Dominar atajos", "Gestionar tu tiempo", "Crear proyectos efectivos", "Aumentar tus resultados"] %}
+                        <div class="col">
+                            <div class="feature-item">
+                                <span class="feature-icon">✔️</span>
+                                <p class="mb-0">{{ item }}</p>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <div class="section-card">
+                    <div class="section-header">
+                        <h2>Módulos del curso</h2>
+                        <p class="text-muted">Estructura clara con contenidos prácticos y consultables.</p>
+                    </div>
+                    <div class="module-list">
+                        {% for module in course.modules or [
+                            {"title":"Fundamentos y flujo de trabajo","classes":"5 clases","duration":"45 min"},
+                            {"title":"Herramientas esenciales","classes":"6 clases","duration":"1h 10m"},
+                            {"title":"Productividad avanzada","classes":"4 clases","duration":"55 min"},
+                            {"title":"Proyecto final","classes":"3 clases","duration":"40 min"}
+                        ] %}
+                        <div class="module-item">
+                            <div class="module-badge">Módulo {{ loop.index }}</div>
+                            <div class="module-content">
+                                <h3>{{ module.title }}</h3>
+                                <span>{{ module.classes }} · {{ module.duration }}</span>
+                            </div>
+                            <span class="module-check">✓</span>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <div class="section-card">
+                    <div class="section-header">
+                        <h2>Requisitos</h2>
+                    </div>
+
+                    {% set requirements = course.requirements if course.requirements else [
+                        "Conexión a internet",
+                        "Ganas de aprender",
+                        "No se requiere experiencia previa"
+                    ] %}
+
+                    {% if requirements is string %}
+                        {% set requirements = requirements.split('\n') %}
+                    {% endif %}
+
+                    <div class="requisitos-list">
+                        {% for requisito in requirements %}
+                            {% if requisito %}
+                            <div class="requirement-item">
+                                <span class="requirement-icon">📌</span>
+                                <p class="mb-0">{{ requisito }}</p>
+                            </div>
+                            {% endif %}
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <div class="section-card">
+                    <div class="section-header">
+                        <h2>Sobre el profesor</h2>
+                    </div>
+                    <div class="instructor-card d-flex align-items-center gap-3 p-4">
+                        <div class="instructor-avatar">{{ course.teacher_initials or "LM" }}</div>
+                        <div>
+                            <h3 class="mb-1">{{ course.teacher or "Laura Méndez" }}</h3>
+                            <p class="text-muted mb-2">{{ course.teacher_title or "Especialista en Productividad y E-learning" }}</p>
+                            <p class="mb-0">{{ course.teacher_bio or "Más de 8 años enseñando en línea, ayudando a cientos de estudiantes a mejorar su productividad y resultados." }}</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-card">
+                    <div class="section-header">
+                        <h2>Descripción completa</h2>
+                    </div>
+                    <p class="text-muted">
+                        {{ course.long_description or "Este curso te ofrece una experiencia estructurada para mejorar tu productividad con herramientas digitales, hábitos inteligentes y proyectos reales. Aprenderás con ejemplos prácticos, ejercicios guiados y recursos descargables pensados para trabajar a tu ritmo." }}
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div id="inscribirme" class="course-sidebar">
+                    <div class="sidebar-card p-4 rounded-4 shadow-sm">
+                        <div class="sidebar-header mb-3">
+                            <span class="text-uppercase text-muted fw-semibold">Inscripción rápida</span>
+                            <h3 class="mt-2 mb-0">Comienza hoy mismo</h3>
+                        </div>
+                        <div class="sidebar-badge mb-3">
+                            <span class="badge bg-primary bg-opacity-15 text-primary">Certificado oficial</span>
+                        </div>
+
+                        <div class="sidebar-list mb-4">
+                            <div class="sidebar-item">
+                                <strong>{{ course.duration or "12h 30m" }}</strong>
+                                <small class="text-muted">Duración</small>
+                            </div>
+                            <div class="sidebar-item">
+                                <strong>{{ course.level or "Intermedio" }}</strong>
+                                <small class="text-muted">Nivel</small>
+                            </div>
+                            <div class="sidebar-item">
+                                <strong>{{ course.rating or "4.8" }} / 5</strong>
+                                <small class="text-muted">Valoración</small>
+                            </div>
+                        </div>
+
+                        <a href="#" class="btn btn-primary btn-lg w-100">
+                            Inscribirme
+                        </a>
+
+                        <div class="sidebar-cta mt-4">
+                            <p class="mb-2 text-muted">Incluye acceso a:</p>
+                            <ul class="list-unstyled mb-0">
+                                <li>✔️ 16 lecciones</li>
+                                <li>✔️ Soporte 1:1</li>
+                                <li>✔️ Certificado digital</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
