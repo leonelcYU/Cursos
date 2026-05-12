@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Home · CourseFlow</title>
+    <title>CourseFlow - Demo de cursos online</title>
 
     <!-- Bootstrap 5 -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -57,62 +57,46 @@
     <main class="container py-5">
         
 
-<!-- HERO SECTION -->
-<section class="hero-section py-5 mb-5">
-    <div class="row align-items-center gx-5 gy-5">
-        <div class="col-lg-6">
-            <div class="hero-content">
-                <span class="badge-custom mb-4">🚀 Plataforma de cursos</span>
-                <h1 class="hero-title mb-4">Crea y presenta cursos online de cualquier tema</h1>
-                <p class="hero-subtitle mb-5">Demo profesional para mostrar proyectos de aprendizaje digital con diseño claro, moderno y corporativo. Backend Python incluido.</p>
-                <div class="d-flex flex-wrap gap-3">
-                    <a href="#cursos" class="btn btn-primary btn-lg rounded-pill px-5 btn-hover">
-                        <span>Ver cursos</span>
-                    </a>
-                    <a href="#demo" class="btn btn-outline-primary btn-lg rounded-pill px-5 btn-hover-secondary">
-                        <span>Comenzar ahora</span>
-                    </a>
-                </div>
-            </div>
-        </div>
-        <div class="col-lg-6">
-            <div class="hero-dashboard">
-                <div class="dashboard-card">
-                    <div class="dashboard-header">
-                        <div class="dashboard-title">
-                            <h6 class="mb-0">Cursos activos</h6>
-                            <span class="dashboard-value">4</span>
-                        </div>
-                        <div class="dashboard-icon">📊</div>
-                    </div>
-                    <div class="dashboard-progress">
-                        <div class="progress-item">
-                            <small>Marketing Digital</small>
-                            <div class="progress mt-2" style="height: 6px;">
-                                <div class="progress-bar" style="width: 65%"></div>
-                            </div>
-                        </div>
-                        <div class="progress-item mt-3">
-                            <small>Python Desde Cero</small>
-                            <div class="progress mt-2" style="height: 6px;">
-                                <div class="progress-bar" style="width: 45%"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+<section class="hero-section mb-5">
+    <div class="hero-content">
+        <span class="badge-custom mb-4">Plataforma de cursos online</span>
+        <h1 class="hero-title mb-4">Una demo elegante para presentar academias digitales</h1>
+        <p class="hero-subtitle mb-5">CourseFlow muestra cursos, dashboards y panel de profesor con una experiencia visual profesional, clara y lista para presentar.</p>
+        <div class="d-flex flex-wrap gap-3">
+            <a href="#cursos" class="btn btn-primary btn-lg rounded-pill px-5 btn-hover">
+                <span>Ver cursos</span>
+            </a>
+            <a href="#demo" class="btn btn-light btn-lg rounded-pill px-5 btn-hover-secondary">
+                <span>Explorar demo</span>
+            </a>
         </div>
     </div>
 </section>
 
-<!-- CURSOS DESTACADOS -->
-<section id="cursos" class="py-5 mb-5">
-    <div class="row align-items-end mb-5">
-        <div class="col-lg-8">
-            <span class="eyebrow">Cursos destacados</span>
-            <h2 class="section-title">Temas ideales para emprendedores y profesionales</h2>
-            <p class="text-muted">Explora una colección de cursos listos para presentar como producto digital.</p>
-        </div>
+<section class="metrics-section mb-5">
+    <div class="metric-item">
+        <strong>3</strong>
+        <span>Cursos destacados</span>
+    </div>
+    <div class="metric-item">
+        <strong>4.8</strong>
+        <span>Rating promedio</span>
+    </div>
+    <div class="metric-item">
+        <strong>128</strong>
+        <span>Alumnos demo</span>
+    </div>
+    <div class="metric-item">
+        <strong>$4.8k</strong>
+        <span>Ingresos mensuales</span>
+    </div>
+</section>
+
+<section id="cursos" class="courses-showcase py-5 mb-5">
+    <div class="section-heading mb-5">
+        <span class="eyebrow">Cursos destacados</span>
+        <h2 class="section-title">Contenido listo para vender una experiencia premium</h2>
+        <p class="text-muted">Una coleccion compacta para demostrar catalogo, progreso y gestion de cursos.</p>
     </div>
 
     <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4">
@@ -120,7 +104,7 @@
         <div class="col">
             <div class="card card-course h-100 border-0">
                 <div class="course-image-wrapper">
-                    <div class="course-image" style="background: linear-gradient(135deg, #667eea, #764ba2)"></div>
+                    <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Inglés para negocios" class="course-image" loading="lazy">
                     <span class="course-level">Intermediate</span>
                 </div>
                 <div class="card-body">
@@ -129,10 +113,10 @@
                 </div>
                 <div class="card-footer bg-transparent border-0 pt-0 pb-4">
                     <div class="course-meta mb-3">
-                        <small class="me-3">⏱️ 6 semanas</small>
-                        <small>⭐ 4.9</small>
+                        <small>6 semanas</small>
+                        <small>4.9 rating</small>
                     </div>
-                    <a href="#cursos" class="btn-link">Ver curso →</a>
+                    <a href="#cursos" class="btn-link">Ver curso</a>
                 </div>
             </div>
         </div>
@@ -140,7 +124,7 @@
         <div class="col">
             <div class="card card-course h-100 border-0">
                 <div class="course-image-wrapper">
-                    <div class="course-image" style="background: linear-gradient(135deg, #764ba2, #f093fb)"></div>
+                    <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Inglés básico" class="course-image" loading="lazy">
                     <span class="course-level">Beginner</span>
                 </div>
                 <div class="card-body">
@@ -149,10 +133,10 @@
                 </div>
                 <div class="card-footer bg-transparent border-0 pt-0 pb-4">
                     <div class="course-meta mb-3">
-                        <small class="me-3">⏱️ 4 semanas</small>
-                        <small>⭐ 4.8</small>
+                        <small>4 semanas</small>
+                        <small>4.8 rating</small>
                     </div>
-                    <a href="#cursos" class="btn-link">Ver curso →</a>
+                    <a href="#cursos" class="btn-link">Ver curso</a>
                 </div>
             </div>
         </div>
@@ -160,7 +144,7 @@
         <div class="col">
             <div class="card card-course h-100 border-0">
                 <div class="course-image-wrapper">
-                    <div class="course-image" style="background: linear-gradient(135deg, #f093fb, #4facfe)"></div>
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Inglés conversacional" class="course-image" loading="lazy">
                     <span class="course-level">Intermediate</span>
                 </div>
                 <div class="card-body">
@@ -169,10 +153,10 @@
                 </div>
                 <div class="card-footer bg-transparent border-0 pt-0 pb-4">
                     <div class="course-meta mb-3">
-                        <small class="me-3">⏱️ 5 semanas</small>
-                        <small>⭐ 4.7</small>
+                        <small>5 semanas</small>
+                        <small>4.7 rating</small>
                     </div>
-                    <a href="#cursos" class="btn-link">Ver curso →</a>
+                    <a href="#cursos" class="btn-link">Ver curso</a>
                 </div>
             </div>
         </div>
@@ -180,48 +164,50 @@
     </div>
 </section>
 
-<!-- BENEFICIOS -->
 <section class="benefits-section py-5 mb-5">
-    <div class="row gx-5 gy-5">
+    <div class="row gx-5 gy-5 align-items-center">
         <div class="col-lg-7">
-            <span class="eyebrow">Beneficios</span>
-            <h2 class="section-title">Una plataforma completa lista para clientes</h2>
-            <p class="text-muted mb-4">Todo lo que necesitas para mostrar un proyecto profesional de cursos online.</p>
+            <span class="eyebrow">Producto demo</span>
+            <h2 class="section-title">Una base visual seria para mostrar una plataforma completa</h2>
+            <p class="text-muted mb-4">La demo combina catalogo publico, dashboard de estudiante, panel de profesor y flujo para crear cursos.</p>
             <ul class="feature-list">
-                <li>CRUD de cursos, módulos y lecciones funcional</li>
-                <li>Panel administrativo para gestionar contenido</li>
-                <li>Dashboard de estudiante con progreso de cursos</li>
-                <li>Reproductor de video integrado con navegación</li>
-                <li>Sistema de autenticación seguro</li>
-                <li>Diseño responsive y profesional</li>
-                <li>Base de datos SQLite incluida</li>
-                <li>Código limpio y bien estructurado</li>
+                <li>Catalogo con tarjetas de cursos y detalle visual.</li>
+                <li>Dashboard de estudiante con progreso y recomendaciones.</li>
+                <li>Panel de profesor con metricas y graficos ficticios.</li>
+                <li>Formulario para crear cursos de cualquier categoria.</li>
+                <li>Version estatica preparada para GitHub Pages.</li>
             </ul>
         </div>
         <div class="col-lg-5">
-            <div class="card card-benefit border-0 shadow-lg h-100">
-                <div class="card-body p-5">
-                    <div class="benefit-icon mb-4">🎯</div>
-                    <small class="text-primary fw-semibold">Listo para presentar</small>
-                    <h3 class="mt-3 mb-3">Impresiona a tus clientes con una demo funcional</h3>
-                    <p class="text-muted">No es solo un diseño bonito, es una plataforma real con backend Python, gestión de usuarios, cursos modulares y un reproductor de contenido completamente operativo.</p>
+            <div class="insight-panel">
+                <span class="panel-label">Vista ejecutiva</span>
+                <h3>Ganancias del mes</h3>
+                <strong>$4,820</strong>
+                <div class="mini-chart">
+                    <span style="height: 42%"></span>
+                    <span style="height: 58%"></span>
+                    <span style="height: 50%"></span>
+                    <span style="height: 76%"></span>
+                    <span style="height: 88%"></span>
+                    <span style="height: 100%"></span>
                 </div>
+                <p>Datos ficticios incluidos para presentar rendimiento, ventas y actividad del profesor.</p>
             </div>
         </div>
     </div>
 </section>
 
-<!-- CTA FINAL -->
 <section id="demo" class="cta-section py-5 mb-5">
     <div class="text-center">
-        <h2 class="section-title mb-3">¿Listo para comenzar?</h2>
-        <p class="text-muted mb-4">Explora todos los cursos disponibles o crea tu cuenta para acceder al dashboard completo.</p>
+        <span class="eyebrow">GitHub Pages</span>
+        <h2 class="section-title mb-3">Demo estatica lista para publicar</h2>
+        <p class="text-muted mb-4">Esta portada funciona en GitHub Pages. El backend Flask sigue disponible para correr la app completa localmente o en un hosting Python.</p>
         <div class="d-flex flex-wrap justify-content-center gap-3">
             <a href="#cursos" class="btn btn-primary btn-lg rounded-pill px-5 btn-hover">
-                Ver todos los cursos
+                Ver catalogo
             </a>
             <a href="#demo" class="btn btn-outline-primary btn-lg rounded-pill px-5 btn-hover-secondary">
-                Crear cuenta
+                Ver dashboard
             </a>
         </div>
     </div>
